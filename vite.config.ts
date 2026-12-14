@@ -433,7 +433,7 @@ export default defineConfig({
    * Portfolio2
    */
 
-  base: "/Portfolio2/",
+  base: "/Namad-Mohammed-BA-Portfolio/",
 
   plugins,
 
