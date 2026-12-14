@@ -1,6 +1,4 @@
-import { useEffect, useState } from "react";
-import { ArrowUpRight, Check, Download, Mail, MapPin, Moon, Phone, Sun } from "lucide-react";
-import SapDocumentWindow from "@/components/sap/SapDocumentWindow";
+import "@/styles/resume.css";
 
 const projects = [
 	{
@@ -95,7 +93,7 @@ const experience = [
 	{
 		year: "2024 — Present",
 		title: "Business Analyst Team Lead",
-		company: "FieldNXT Pvt. Ltd",
+		company: "UPBUFF (formerly FieldNXT Pvt. Ltd)",
 		detail: "Leading ERP-integrated portals, workflow automation, BEAS manufacturing, SQL/HANA solutions, business analysis, and third-party integrations.",
 		skills: ["Team leadership", "ERP integrations", "BEAS", "Automation"],
 	},
@@ -122,17 +120,6 @@ const experience = [
 	},
 ];
 
-function Field({ label, value }: { label: string; value: string }) {
-	return (
-		<div className="sap-field">
-			<span>{label}</span>
-			<strong>{value}</strong>
-		</div>
-	);
-}
-
-const cvHref = "./Namad-Mohammed-Portfolio.pdf";
-
 const stats = [
 	{ code: "01", value: "10+", label: "Years across finance, ERP, and delivery" },
 	{ code: "02", value: "30+", label: "Operational workflows mapped and improved" },
@@ -140,421 +127,237 @@ const stats = [
 	{ code: "04", value: "100%", label: "Focus on practical business outcomes" },
 ];
 
+const cvHref = "./Namad-Mohammed-Portfolio.pdf";
+const photoSrc = `${import.meta.env.BASE_URL}images/profile.jpg`;
+const qrSrc = `${import.meta.env.BASE_URL}images/contact-qr.png`;
+
 export default function Home() {
-	const [heroPulse, setHeroPulse] = useState(0);
-	const [liveClock, setLiveClock] = useState("00:00:00");
-
-	useEffect(() => {
-		const updateClock = () =>
-			setLiveClock(
-				new Intl.DateTimeFormat("en-GB", {
-					hour: "2-digit",
-					minute: "2-digit",
-					second: "2-digit",
-					hour12: false,
-				}).format(new Date())
-			);
-		updateClock();
-		const timer = window.setInterval(updateClock, 1000);
-		return () => window.clearInterval(timer);
-	}, []);
-
 	return (
-		<div className="consulting-portfolio">
-			<main id="top" className="sap-document-stack">
-				<SapDocumentWindow
-					title="Business & ERP Solutions"
-					code={`01 / LIVE · ${liveClock}`}
-					className="sap-hero-window"
-				>
-					<div className="sap-hero-layout">
-						<div className="sap-hero-copy">
-							<div className="sap-form-caption">
-								STATUS: AVAILABLE · ROLE: ERP INTEGRATION &amp; BUSINESS ANALYST
-							</div>
-							<h1>
-								Business &amp; ERP
-								<br />
-								<em key={heroPulse}>Solutions.</em>
-							</h1>
-							<p>
-								Connecting business requirements, ERP systems, APIs, data, and
-								automation to build practical solutions that reduce manual work and
-								improve business processes.
-							</p>
-							<div className="sap-inline-meta">
-								<span>
-									<MapPin size={14} /> Trivandrum, Kerala
-								</span>
-								<span>
-									<Mail size={14} /> namadmohammed0@gmail.com
-								</span>
-							</div>
-							<div className="sap-data-strip">
-								<span>STATUS: AVAILABLE</span>
-								<span>ROLE: ERP INTEGRATION &amp; BUSINESS ANALYST</span>
-								<span>
-									BUILDING SYSTEMS · CONNECTING TEAMS · REDUCING FRICTION ·
-								</span>
-							</div>
-							<div className="sap-action-row">
-								<a
-									className="sap-primary-button"
-									href="#work"
-									onClick={() => setHeroPulse((value) => value + 1)}
-								>
-									View Projects <ArrowUpRight size={14} />
-								</a>
-								<a
-									className="sap-secondary-button"
-									href={cvHref}
-									download="Namad-Mohammed-Portfolio.pdf"
-									target="_blank"
-									rel="noreferrer"
-								>
-									<Download size={14} /> Download CV
-								</a>
-							</div>
-						</div>
-						<div className="sap-hero-badge">
-							<div className="sap-badge-ring">
-								<span>NM</span>
-							</div>
-							<small>ERP • BUSINESS ANALYSIS • INTEGRATION</small>
-						</div>
-					</div>
-					<div className="sap-form-footer">
-						<span>ACTIVE WORKSTREAM</span>
-						<strong>
-							Business need <em>→</em> system solution
-						</strong>
-						<small>Requirements · Mapping · Delivery</small>
-					</div>
-				</SapDocumentWindow>
+		<div className="resume-page">
+			{/* ================= SHEET 1 (A4) ================= */}
+			<section className="sheet">
+				<aside className="resume-side">
+					<img className="resume-photo" src={photoSrc} alt="Namad Mohammed" />
+					<h1 className="resume-name">Namad Mohammed</h1>
+					<p className="resume-role">ERP Integration &amp; Business Analyst</p>
 
-				<SapDocumentWindow
-					title="About Me"
-					code="BP-0001 · VERIFIED"
-					className="sap-about-window"
-				>
-					<div className="sap-section-intro">
-						<div>
-							<span className="sap-form-caption">System profile readout</span>
-							<h2>
-								Connecting business
-								<br />
-								<em>needs with systems.</em>
-							</h2>
-						</div>
-						<div className="sap-identity-mark">
-							<strong>NM</strong>
-							<span>IDENTITY / 001</span>
-						</div>
+					<div className="resume-contact">
+						<span>Vembayam, Trivandrum, Kerala</span>
+						<a href="tel:+916238414128">+91 62384 14128</a>
+						<a href="mailto:namadmohammed0@gmail.com">namadmohammed0@gmail.com</a>
+						<span className="links">
+							<a href="#work">Projects</a>|
+							<a href={cvHref} download="Namad-Mohammed-Portfolio.pdf" target="_blank" rel="noreferrer">
+								Download CV
+							</a>
+						</span>
 					</div>
-					<p className="sap-window-copy">
-						Business Analyst with experience across ERP integration, business
-						process improvement, automation, reporting, SQL/HANA, APIs, and
-						third-party system integration. I work between business requirements
-						and technical delivery, translating operational needs into practical
-						systems and integration solutions.
-					</p>
-					<div className="sap-field-grid">
-						<Field label="NAME" value="Namad Mohammed" />
-						<Field label="ROLE" value="ERP Integration &amp; Business Analyst" />
-						<Field label="LOCATION" value="Trivandrum, Kerala / Remote" />
-						<Field label="EXPERTISE" value="ERP · Integration · APIs · SQL/HANA · Automation" />
-						<Field label="EXPERIENCE" value="10+ years across finance, ERP, and delivery" />
-					</div>
-				</SapDocumentWindow>
 
-				<SapDocumentWindow
-					title="Projects · Sales Order Register"
-					code="SO-PORTFOLIO"
-					className="sap-projects-window"
-				>
-					<div className="sap-window-heading">
-						<div>
-							<span className="sap-form-caption">Selected projects</span>
-							<h2>
-								Relevant work,
-								<br />
-								<em>clearly presented.</em>
-							</h2>
-						</div>
-						<p>
-							Selected experience across ERP, manufacturing, portals, reporting,
-							integration, automation, and a personal n8n project.
-						</p>
-					</div>
-					<div id="work" className="sap-sales-orders">
-						{projects.map((project) => (
-							<article className="sap-sales-order" key={project.no}>
-								<div className="sap-order-top">
-									<strong>PROJECT {project.no}</strong>
-									<span>
-										{project.no === "07"
-											? "PERSONAL PROJECT"
-											: "SELECTED EXPERIENCE"}
-									</span>
-								</div>
-								<div className="sap-field-grid sap-order-fields">
-									<Field label="PROJECT" value={project.title} />
-									<Field label="MODULE" value={project.tags.join(" · ")} />
-									<Field
-										label="ROLE"
-										value={
-											project.no === "07"
-												? "Business Analyst / Integration Consultant"
-												: "Business Analyst / ERP Integration"
-										}
-									/>
-									<Field
-										label="CLIENT"
-										value={
-											project.no === "07"
-												? "Personal project"
-												: "Selected experience"
-										}
-									/>
-									<Field label="STATUS" value="Selected" />
-									<Field label="OUTCOME" value={project.text} />
-								</div>
-								<a className="sap-row-link" href="#contact">
-									Discuss this capability{" "}
-									<ArrowUpRight size={13} />
-								</a>
-							</article>
+					<hr className="resume-rule" />
+
+					<h2 className="side-h">Skills</h2>
+
+					<h3 className="side-sub">What I Do</h3>
+					<ul className="side-list">
+						{whatIDo.map((item) => (
+							<li key={item}>{item}</li>
 						))}
-					</div>
-				</SapDocumentWindow>
+					</ul>
 
-				<SapDocumentWindow
-					title="Business Analysis · Matrix"
-					code="BA-REGISTER"
-					className="sap-analysis-window"
-				>
-					<div className="sap-window-heading">
-						<div>
-							<span className="sap-form-caption">Business analysis</span>
-							<h2>
-								From questions
-								<br />
-								<em>to action.</em>
-							</h2>
-						</div>
-					</div>
-					<div className="sap-table-wrap">
-						<table className="sap-table">
-							<thead>
-								<tr>
-									<th>No.</th>
-									<th>Process / Method</th>
-									<th>Delivery Area</th>
-								</tr>
-							</thead>
-							<tbody>
-								{businessAnalysis.map((item, index) => (
-									<tr key={item}>
-										<td>{String(index + 1).padStart(2, "0")}</td>
-										<td>{item}</td>
-										<td>Business Analysis</td>
-									</tr>
-								))}
-							</tbody>
-						</table>
-					</div>
-				</SapDocumentWindow>
+					<h3 className="side-sub">Business Analysis</h3>
+					<ul className="side-list">
+						{businessAnalysis.map((item) => (
+							<li key={item}>{item}</li>
+						))}
+					</ul>
 
-				<SapDocumentWindow
-					title="Skills · Capability Matrix"
-					code="SK-REGISTER"
-					className="sap-skills-window"
-				>
-					<div className="sap-window-heading">
-						<div>
-							<span className="sap-form-caption">Skills matrix</span>
-							<h2>
-								Working toolkit,
-								<br />
-								<em>mapped.</em>
-							</h2>
-						</div>
-						<p>
-							Technical, ERP, integration, and automation capabilities used across
-							delivery.
-						</p>
-					</div>
-					<div className="sap-table-wrap">
-						<table className="sap-table sap-skills-table">
-							<thead>
-								<tr>
-									<th>Category</th>
-									<th>Capability / Tool</th>
-									<th>Area</th>
-								</tr>
-							</thead>
-							<tbody>
-								{technical.map((item, index) => (
-									<tr key={item}>
-										<td>
-											{index < 2
-												? "ERP & Integration"
-												: index < 5
-												? "Data & APIs"
-												: index < 10
-												? "Automation & Integration"
-												: index < 15
-												? "Data & Reporting"
-												: "Automation"}
-										</td>
-										<td>{item}</td>
-										<td>{whatIDo[index % whatIDo.length]}</td>
-									</tr>
-								))}
-							</tbody>
-						</table>
-					</div>
-				</SapDocumentWindow>
+					<h3 className="side-sub">Technical Toolkit</h3>
+					<p className="side-text">{technical.join(", ")}</p>
+				</aside>
 
-				<SapDocumentWindow
-					title="System Metrics · KPI Register"
-					code="KPI-0004"
-					className="sap-stats-window"
-				>
-					<div className="sap-kpi-grid">
+				<main className="resume-main" id="top">
+					<h2 className="resume-headline">
+						Business &amp; ERP Solutions —
+						<br />
+						ERP Integration &amp; Business Analyst
+					</h2>
+					<p className="resume-kicker">
+						Status: Available · Role: ERP Integration &amp; Business Analyst
+					</p>
+					<div className="resume-headline-rule" />
+
+					<h2 className="sec-h">Summary</h2>
+					<p>
+						Business Analyst with experience across ERP integration, business process
+						improvement, automation, reporting, SQL/HANA, APIs, and third-party system
+						integration. I work between business requirements and technical delivery,
+						translating operational needs into practical systems and integration
+						solutions.
+					</p>
+					<p>
+						Connecting business requirements, ERP systems, APIs, data, and automation to
+						build practical solutions that reduce manual work and improve business
+						processes.
+					</p>
+					<p className="resume-flow">
+						Business need → system solution · Requirements · Mapping · Delivery
+					</p>
+					<p className="entry-meta" style={{ marginTop: "0.6em" }}>
+						Location: Trivandrum, Kerala / Remote · Expertise: ERP · Integration · APIs ·
+						SQL/HANA · Automation · Experience: 10+ years across finance, ERP, and
+						delivery · Building systems · connecting teams · reducing friction ·
+						ERP • Business Analysis • Integration
+					</p>
+
+					<h2 className="sec-h">Impact</h2>
+					<div className="impact">
 						{stats.map((stat) => (
-							<div className="sap-kpi" key={stat.code}>
-								<span>{stat.code}</span>
+							<div key={stat.code}>
 								<strong>{stat.value}</strong>
 								<small>{stat.label}</small>
 							</div>
 						))}
 					</div>
-				</SapDocumentWindow>
 
-				<SapDocumentWindow
-					title="Experience · Journal Entry"
-					code="JE-0004 · POSTED"
-					className="sap-experience-window"
-				>
-					<div className="sap-window-heading">
-						<div>
-							<span className="sap-form-caption">
-								Professional journey · present to past
-							</span>
-							<h2>
-								Circuit <em>trace.</em>
-							</h2>
+					<h2 className="sec-h">Professional Experience</h2>
+					<p className="entry-meta" style={{ marginTop: "-0.3em" }}>
+						Professional journey · present to past. Each role adds a new layer to the
+						system: analysis, integration, leadership, and dependable delivery.
+					</p>
+					{experience.map((item) => (
+						<div className="entry" key={item.title}>
+							<h3 className="entry-h">
+								{item.title} at {item.company} <span>— {item.year}</span>
+							</h3>
+							<ul>
+								<li>{item.detail}</li>
+								<li>
+									<b>Skills:</b> {item.skills.join(" · ")}
+								</li>
+							</ul>
 						</div>
-						<p>
-							Each role adds a new layer to the system: analysis, integration,
-							leadership, and dependable delivery.
-						</p>
+					))}
+					<h2 className="sec-h">Education</h2>
+					<div className="entry">
+						<h3 className="entry-h">
+							Master&apos;s in Business Management at University of Siena, Italy{" "}
+							<span>— 2016–2019</span>
+						</h3>
+						<ul>
+							<li>
+								Studied international management, corporate valuation, business law,
+								strategic management, and financial accounting.
+							</li>
+						</ul>
 					</div>
-					<div className="sap-table-wrap">
-						<table className="sap-table sap-journal-table">
-							<thead>
-								<tr>
-									<th>Period</th>
-									<th>Journal Entry</th>
-									<th>Company</th>
-									<th>Description</th>
-									<th>Skills</th>
-								</tr>
-							</thead>
-							<tbody>
-								{experience.map((item, index) => (
-									<tr key={item.title}>
-										<td>{item.year}</td>
-										<td>
-											<strong>
-												{String(index + 1).padStart(2, "0")} · {item.title}
-											</strong>
-										</td>
-										<td>{item.company}</td>
-										<td>{item.detail}</td>
-										<td>
-											{item.skills.slice(0, 3).join(" · ")}
-										</td>
-									</tr>
-								))}
-							</tbody>
-						</table>
+					<div className="entry">
+						<h3 className="entry-h">
+							Bachelor of Commerce (B.Com) at Mahatma Gandhi College, Kerala University{" "}
+							<span>— 2012–2015</span>
+						</h3>
+						<ul>
+							<li>
+								Focused on auditing, management accounting, costing, economics, and
+								business law.
+							</li>
+						</ul>
 					</div>
-				</SapDocumentWindow>
+				</main>
+			</section>
 
-				<SapDocumentWindow
-					title="Education · Master Data"
-					code="ED-REGISTER"
-					className="sap-education-window"
-				>
-					<div className="sap-field-grid">
-						<Field
-							label="MASTER'S IN BUSINESS MANAGEMENT"
-							value="University of Siena, Italy · 2016–2019"
-						/>
-						<Field
-							label="DETAILS"
-							value="Studied international management, corporate valuation, business law, strategic management, and financial accounting."
-						/>
-						<Field
-							label="BACHELOR OF COMMERCE (B.COM)"
-							value="Mahatma Gandhi College, Kerala University · 2012–2015"
-						/>
-						<Field
-							label="DETAILS"
-							value="Focused on auditing, management accounting, costing, economics, and business law."
-						/>
-						<Field label="LANGUAGES" value="English · Italian · Hindi · Malayalam" />
-						<Field
-							label="PROFILE"
-							value="Professional working communication across multicultural business and technology teams."
-						/>
-					</div>
-				</SapDocumentWindow>
+			{/* ================= SHEET 2 (A4) ================= */}
+			<section className="sheet">
+				<aside className="resume-side">
+					<h2 className="side-h">Languages</h2>
+					<p className="side-text">English · Italian · Hindi · Malayalam</p>
 
-				<SapDocumentWindow
-					title="Contact · Human Resources"
-					code="BP-CONTACT"
-					className="sap-contact-window"
-				>
-					<div className="sap-contact-grid">
-						<div>
-							<span className="sap-form-caption">Open channel</span>
-							<h2>
-								Let&apos;s build
-								<br />
-								<em>better workflows.</em>
-							</h2>
-							<p className="sap-window-copy">
-								Reach out to discuss ERP, integration, business analysis, automation,
-								or process improvement work.
-							</p>
-							<div className="sap-contact-list">
-								<a href="mailto:namadmohammed0@gmail.com">
-									<Mail size={15} /> namadmohammed0@gmail.com{" "}
-									<ArrowUpRight size={13} />
-								</a>
-								<a href="tel:+916238414128">
-									<Phone size={15} /> +91 62384 14128{" "}
-									<ArrowUpRight size={13} />
-								</a>
-								<span>
-									<MapPin size={15} /> Vembayam, Trivandrum, Kerala
-								</span>
+					<hr className="resume-rule" />
+
+					<h2 className="side-h">Contact</h2>
+					<div className="resume-contact">
+						<span>Vembayam, Trivandrum, Kerala</span>
+						<a href="tel:+916238414128">+91 62384 14128</a>
+						<a href="mailto:namadmohammed0@gmail.com">namadmohammed0@gmail.com</a>
+					</div>
+
+					<div className="resume-qr">
+						<img src={qrSrc} alt="QR code with Namad Mohammed's contact details" />
+						<small>Scan to save contact</small>
+					</div>
+				</aside>
+
+				<main className="resume-main">
+					<h2 className="sec-h" id="work">
+						Selected Projects
+					</h2>
+					<p className="entry-meta" style={{ marginTop: "-0.3em" }}>
+						Selected experience across ERP, manufacturing, portals, reporting,
+						integration, automation, and a personal n8n project.
+					</p>
+					{projects.map((project) => {
+						const personal = project.no === "07";
+						return (
+							<div className="entry" key={project.no}>
+								<h3 className="entry-h">
+									Project {project.no}: {project.title}{" "}
+									<span>— {personal ? "Personal project" : "Selected experience"}</span>
+								</h3>
+								<ul>
+									<li>{project.text}</li>
+									<li>
+										<b>Role:</b>{" "}
+										{personal
+											? "Business Analyst / Integration Consultant"
+											: "Business Analyst / ERP Integration"}
+										{" · "}
+										<b>Module:</b> {project.tags.join(" · ")}
+									</li>
+								</ul>
 							</div>
-						</div>
-						<div className="sap-comms-form">
-							<a
-								className="sap-primary-button"
-								href="mailto:namadmohammed0@gmail.com?subject=Portfolio%20Inquiry"
-							>
-								Start a conversation <ArrowUpRight size={14} />
-							</a>
-						</div>
+						);
+					})}
+
+					<div className="entry">
+						<h3 className="entry-h">Languages &amp; Profile</h3>
+						<ul>
+							<li>
+								<b>Languages:</b> English · Italian · Hindi · Malayalam
+							</li>
+							<li>
+								Professional working communication across multicultural business and
+								technology teams.
+							</li>
+						</ul>
 					</div>
-				</SapDocumentWindow>
-			</main>
+
+					<h2 className="sec-h" id="contact">
+						Contact
+					</h2>
+					<p>
+						<b>Let&apos;s build better workflows.</b> Reach out to discuss ERP,
+						integration, business analysis, automation, or process improvement work.
+					</p>
+					<p>
+						<a href="mailto:namadmohammed0@gmail.com">namadmohammed0@gmail.com</a> ·{" "}
+						<a href="tel:+916238414128">+91 62384 14128</a> · Vembayam, Trivandrum,
+						Kerala
+					</p>
+					<div className="cta-row">
+						<a className="cta" href="mailto:namadmohammed0@gmail.com?subject=Portfolio%20Inquiry">
+							Start a conversation
+						</a>
+						<a
+							className="cta alt"
+							href={cvHref}
+							download="Namad-Mohammed-Portfolio.pdf"
+							target="_blank"
+							rel="noreferrer"
+						>
+							Download CV
+						</a>
+					</div>
+				</main>
+			</section>
 		</div>
 	);
 }
