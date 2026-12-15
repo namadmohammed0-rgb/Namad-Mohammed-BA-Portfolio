@@ -426,11 +426,7 @@ const plugins = [
 export default defineConfig({
   /*
    * GitHub Pages URL:
-   *
-   * https://namadmohammed0-rgb.github.io/Portfolio2/
-   *
-   * Repository:
-   * Portfolio2
+   * https://namadmohammed0-rgb.github.io/Namad-Mohammed-BA-Portfolio/
    */
 
   base: "/Namad-Mohammed-BA-Portfolio/",
@@ -471,13 +467,13 @@ export default defineConfig({
   /*
    * IMPORTANT:
    *
-   * GitHub Pages will publish the
-   * contents of dist/.
+   * The server and GitHub Pages publish the static files from dist/public/.
    */
   build: {
     outDir: path.resolve(
       PROJECT_ROOT,
-      "dist"
+      "dist",
+      "public"
     ),
 
     emptyOutDir: true,

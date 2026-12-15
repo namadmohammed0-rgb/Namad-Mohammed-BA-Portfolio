@@ -1,17 +1,13 @@
 # Namad Mohammed BA Portfolio
 
-A responsive portfolio for Namad Mohammed, Business Analyst and ERP Consultant.
+A responsive, print-ready resume portfolio for Namad Mohammed, ERP Integration and Business Analyst.
 
 ## Included
 
-- React portfolio website with Solarized light/dark theme toggle
-- Profile-first hero section with contact links
-- Selected ERP, SAP, HANA, SQL, automation, and integration projects
-- Interactive What I Do and Working Toolkit cards
-- Present-to-past professional experience roadmap
-- Education, impact, and contact sections
-- Print-ready three-page A4 portfolio PDF flow
-- Standalone downloadable HTML portfolio at `Namad-Mohammed-Portfolio.html`
+- Two-page A4 resume layout adapted for desktop and mobile
+- Professional experience, education, skills, selected projects, and contact details
+- Downloadable PDF plus profile photo and contact QR assets
+- Standalone HTML, PDF, and QR exports in `portfolio-exports/`
 
 ## Run locally
 
@@ -20,19 +16,19 @@ pnpm install
 pnpm dev
 ```
 
-Then open the local Vite URL shown in the terminal.
-
-## Build
+## Build and deployment
 
 ```bash
 pnpm build
 ```
 
+Vite writes the static website to `dist/public/`. GitHub Pages publishes that directory using `.github/workflows/deploy.yml`.
+
 ## Portfolio files
 
 - `client/src/pages/Home.tsx` — main portfolio page
-- `client/src/index.css` — visual system, Solarized themes, responsive styling, and print rules
-- `Namad-Mohammed-Portfolio.html` — standalone downloadable HTML version
+- `client/src/styles/resume.css` — responsive resume and print layout
+- `client/public/` — downloadable PDF and image assets
 
 ## Contact
 
